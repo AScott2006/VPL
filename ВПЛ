@@ -1,0 +1,92 @@
+import math
+
+def get_positive_float(prompt):
+    while True:
+        try:
+            value = float(input(prompt))
+            if value <= 0:
+                print("Enter a number greater than 0.")
+                continue
+            return value
+        except ValueError:
+            print("That's not a valid number. Try again.")
+
+def choose_calculation():
+    while True:
+        choice = input("Calculate (a)rea, (p)erimeter or (b)oth? ").strip().lower()
+        if choice in ("a", "p", "b"):
+            return choice
+        print("Choose 'a', 'p', or 'b'.")
+
+def format_result(area, perimeter, choice):
+    if choice == "a":
+        print(f"Area: {area:.4f}")
+    elif choice == "p":
+        print(f"Perimeter: {perimeter:.4f}")
+    else:
+        print(f"Area: {area:.4f}")
+        print(f"Perimeter: {perimeter:.4f}")
+
+def square():
+    side = get_positive_float("Side length: ")
+    area = side * side
+    perimeter = 4 * side
+    choice = choose_calculation()
+    format_result(area, perimeter, choice)
+
+def rectangle():
+    width = get_positive_float("Width: ")
+    height = get_positive_float("Height: ")
+    area = width * height
+    perimeter = 2 * (width + height)
+    choice = choose_calculation()
+    format_result(area, perimeter, choice)
+
+def circle():
+    radius = get_positive_float("Radius: ")
+    area = math.pi * radius * radius
+    perimeter = 2 * math.pi * radius
+    choice = choose_calculation()
+    format_result(area, perimeter, choice)
+
+def triangle():
+    print("Triangle — enter the three side lengths (Heron's formula)")
+    a = get_positive_float("Side a: ")
+    b = get_positive_float("Side b: ")
+    c = get_positive_float("Side c: ")
+    perimeter = a + b + c
+    s = perimeter / 2.0
+    area_sq = s * (s - a) * (s - b) * (s - c)
+    if area_sq <= 0:
+        print("Invalid triangle: these sides do not form a valid triangle.")
+        return
+    area = math.sqrt(area_sq)
+    choice = choose_calculation()
+    format_result(area, perimeter, choice)
+
+def main():
+    print("Geometry helper — area and perimeter calculator")
+    while True:
+        print("\nShapes:")
+        print("1) Square")
+        print("2) Rectangle")
+        print("3) Circle")
+        print("4) Triangle")
+        print("q) Quit")
+        user_choice = input("Choose a shape: ").strip().lower()
+        if user_choice == "1":
+            square()
+        elif user_choice == "2":
+            rectangle()
+        elif user_choice == "3":
+            circle()
+        elif user_choice == "4":
+            triangle()
+        elif user_choice in ("q", "quit", "exit"):
+            print("Goodbye.")
+            break
+        else:
+            print("Invalid selection. Pick 1-4 or q to quit.")
+
+if __name__ == "__main__":
+    main()
